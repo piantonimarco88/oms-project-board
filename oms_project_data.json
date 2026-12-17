@@ -320,7 +320,7 @@
       "priority": "alta",
       "start": "2026-11-19",
       "end": "2026-12-03",
-      "status": "in-corso",
+      "status": "completato",
       "dependsOn": [
         "Verifica completezza dati raccolti (riunione)"
       ]
@@ -335,7 +335,7 @@
       "priority": "alta",
       "start": "2026-11-19",
       "end": "2026-12-03",
-      "status": "in-corso",
+      "status": "completato",
       "dependsOn": [
         "Verifica completezza dati raccolti (riunione)"
       ]
@@ -349,7 +349,7 @@
       "priority": "alta",
       "start": "2026-12-03",
       "end": "2026-12-17",
-      "status": "da-avviare",
+      "status": "completato",
       "dependsOn": [
         "Intervista Claudia Sogus (business input)",
         "Deep dive KPI Inventory Sync Time e Order Touch Rate",
@@ -365,9 +365,40 @@
       "priority": "alta",
       "start": "2026-12-17",
       "end": "2026-12-17",
+      "status": "completato",
+      "dependsOn": [
+        "Prima analisi dati raccolti"
+      ]
+    },
+    {
+      "id": "r12",
+      "task": "Analisi impatto economico del gap tra risultati KPI e benchmark",
+      "owners": [
+        "Marco Piantoni",
+        "Eugenio Frescura",
+        "Luigi Barra",
+        "Claudia Sogus"
+      ],
+      "priority": "alta",
+      "start": "2027-01-07",
+      "end": "2027-01-07",
       "status": "da-avviare",
       "dependsOn": [
         "Prima analisi dati raccolti"
+      ]
+    },
+    {
+      "id": "r13",
+      "task": "Call di gruppo",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "status": "da-avviare",
+      "dependsOn": [
+        "Analisi impatto economico del gap tra risultati KPI e benchmark"
       ]
     }
   ],
@@ -666,6 +697,26 @@
     }
   ],
   "log": [
+    {
+      "date": "17/12/2026",
+      "text": "Pianificate due nuove attività: il 07/01/2027 analisi dell'impatto economico del gap tra i risultati dei KPI e i benchmark (Marco Piantoni con Eugenio Frescura, Luigi Barra e Claudia Sogus) e il 15/01/2027 call di gruppo."
+    },
+    {
+      "date": "17/12/2026",
+      "text": "🔧 Roadmap — \"Call con tutti (meeting di progetto)\": Stato da \"Da avviare\" a \"Completato\""
+    },
+    {
+      "date": "17/12/2026",
+      "text": "🔧 Roadmap — \"Prima analisi dati raccolti\": Stato da \"Da avviare\" a \"Completato\""
+    },
+    {
+      "date": "17/12/2026",
+      "text": "🔧 Roadmap — \"Applicazione benchmark ai KPI già calcolati\": Stato da \"In corso\" a \"Completato\""
+    },
+    {
+      "date": "17/12/2026",
+      "text": "🔧 Roadmap — \"Deep dive KPI Inventory Sync Time e Order Touch Rate\": Stato da \"In corso\" a \"Completato\""
+    },
     {
       "date": "19/11/2026",
       "text": "🔧 KPI — OTIF: baseline segnata \"Da misurare\" (numero non ancora disponibile). Nel tab Benchmark KPI separate le colonne Boggi 2026, Benchmark, Obiettivo a 12 mesi e Obiettivo a 24–36 mesi, con colori in base al grado di criticità."

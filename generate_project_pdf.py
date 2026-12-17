@@ -31,7 +31,7 @@ GRAY_BG = colors.HexColor("#eef1f6")
 LIGHT_BORDER = colors.HexColor("#dfe4ec")
 
 LAST_UPDATE = "15/07/2026"
-NEXT_MEETING = "17/12/2026 (incontro con tutti)"
+NEXT_MEETING = "15/01/2027 (call di gruppo)"
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 

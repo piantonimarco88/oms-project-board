@@ -1,0 +1,845 @@
+{
+  "kpis": [
+    {
+      "id": "k1",
+      "area": "Giacenze",
+      "kpi": "Overselling Rate",
+      "formula": "N. ordini non completi per mancanza stock nel giorno / Tot. ordini acquisiti nel giorno",
+      "fonte": "OMS",
+      "baseline": "3,25%",
+      "target": "≤ 2,0%",
+      "deadline": "19/11/2026",
+      "owners": [
+        "Marco Benasedo",
+        "Raul Simon"
+      ],
+      "valutazione": "critico",
+      "benchmark": "Fornitori (OneStock): Jigsaw < 2%, TFG London < 0,5% di cancellazioni online. Accademico: case study < 2% con sync real-time (fonte debole).",
+      "criticita": "Circa 1 ordine su 31 viene annullato, contro valori sotto il 2% dichiarati per retailer fashion UK con OMS moderni. Con un disallineamento del 2% la causa più probabile è la latenza (routing e sync).",
+      "target36": "≤ 1,0% (best practice ≤ 0,5%)",
+      "benchmarkVal": "< 2% (Jigsaw) · < 0,5% (TFG London)"
+    },
+    {
+      "id": "k2",
+      "area": "Giacenze",
+      "kpi": "Inventory Sync Time",
+      "formula": "Tempo (media + p95) tra vendita/reso e aggiornamento stock pubblicato su .com/MKT",
+      "fonte": "OMS log",
+      "baseline": "Da calcolare (deep dive)",
+      "target": "media ≤ 5 min · p95 ≤ 15 min",
+      "deadline": "03/12/2026",
+      "owners": [
+        "Marco Benasedo",
+        "Raul Simon"
+      ],
+      "valutazione": "da-misurare",
+      "benchmark": "Fornitori: gli OMS tradizionali sincronizzano lo stock dei negozi ogni ora o una volta al giorno; soluzioni a eventi in ~5 min (Pipe17); casi sotto i 5 s (claim di prodotto, fonti deboli).",
+      "criticita": "Prima va strumentata la misura: timestamp evento → stock pubblicato su .com e marketplace.",
+      "target36": "media ≤ 60 s · p95 ≤ 5 min (event-driven)",
+      "benchmarkVal": "Ogni ora o giornaliero (OMS tradizionali) · ~5 min (a eventi)"
+    },
+    {
+      "id": "k3",
+      "area": "Giacenze",
+      "kpi": "Disallineamento Inventariale",
+      "formula": "N. SKU con discrepanza fisico-teorica nel giorno / Tot. SKU verificati nel giorno",
+      "fonte": "Conteggi negozio + WMS",
+      "baseline": "2,04%",
+      "target": "magazzino ≤ 0,5% · negozi ≤ 3% con copertura completa",
+      "deadline": "19/11/2026",
+      "owners": [
+        "Marco Benasedo",
+        "Raul Simon"
+      ],
+      "valutazione": "da-migliorare",
+      "benchmark": "WERC: accuratezza best-in-class del magazzino ≥ 99,8% (discrepanza ≤ 0,2%). Negozi: 63% → 95% di accuratezza con RFID (Auburn RFID Lab); 65% di record inaccurati (DeHoratius & Raman 2008).",
+      "criticita": "Da scomporre per nodo: per il magazzino il 2,04% è sopra la soglia best-in-class WERC (0,2%); per i negozi sarebbe ottimo ma non è coerente con un rifiuto del 27,1%. Serve il dato separato per nodo (WMS, XY, St3k) e la verifica del campione contato.",
+      "target36": "magazzino ≤ 0,2% (WERC) · negozi ≤ 2% (con RFID)",
+      "benchmarkVal": "Magazzino ≤ 0,2% (WERC) · negozi con RFID ~5%"
+    },
+    {
+      "id": "k4",
+      "area": "Routing",
+      "kpi": "Split Order Rate",
+      "formula": "N. ordini splittati in ≥2 spedizioni nel giorno / Tot. ordini gestiti nel giorno",
+      "fonte": "OMS",
+      "baseline": "15,5%",
+      "target": "≤ 12%",
+      "deadline": "19/11/2026",
+      "owners": [
+        "Marco Benasedo",
+        "Raul Simon"
+      ],
+      "valutazione": "da-migliorare",
+      "benchmark": "Nessun benchmark accademico. Prassi 3PL: < 5–8% 'sano' (fonte debole, riferita a magazzini senza negozi).",
+      "criticita": "Con il ship-from-store uno split più alto è fisiologico, ma va riletto sui soli ordini multi-capo. Una parte è probabilmente generata dai rifiuti dei negozi.",
+      "target36": "≤ 10%",
+      "benchmarkVal": "< 5–8% (prassi 3PL, fonte debole)"
+    },
+    {
+      "id": "k5",
+      "area": "Routing",
+      "kpi": "Store Rejection Rate",
+      "formula": "N. rifiuti da personale negozio nel giorno / Tot. ordini indirizzati a negozio",
+      "fonte": "OMS + store ops",
+      "baseline": "27,1%",
+      "target": "≤ 12%",
+      "deadline": "19/11/2026",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "valutazione": "critico",
+      "benchmark": "Das et al. 2022: pick failure fino al 20% in retailer USA di fascia alta; altri studi: successo del picking 35–60%. Riferimento interno: rifiuto magazzino 4,48%.",
+      "criticita": "Supera anche il valore massimo osservato in letteratura (20%) ed è 6 volte il tasso del magazzino. È il KPI con il maggiore effetto a cascata su overselling, split, lead time e OTIF.",
+      "target36": "≤ 5% (allineato al magazzino)",
+      "benchmarkVal": "Max 20% (Das et al. 2022) · magazzino Boggi 4,48%"
+    },
+    {
+      "id": "k12",
+      "area": "Routing",
+      "kpi": "Warehouse Rejection Rate",
+      "formula": "N. rifiuti da magazzino nel giorno / Tot. ordini indirizzati a magazzino",
+      "fonte": "OMS",
+      "baseline": "4,48%",
+      "target": "≤ 2%",
+      "owners": [],
+      "deadline": "19/11/2026",
+      "valutazione": "da-migliorare",
+      "benchmark": "WERC: order fill rate best-in-class ≥ 99,2% (rifiuto o mancata evasione equivalente ≤ 0,8%).",
+      "criticita": "Oltre 5 volte la soglia best-in-class e sopra il disallineamento misurato: pesano anche capi danneggiati, ubicazioni errate e riserve non allineate.",
+      "target36": "≤ 0,8% (best-in-class WERC)",
+      "benchmarkVal": "≤ 0,8% (WERC best-in-class)"
+    },
+    {
+      "id": "k6",
+      "area": "Routing",
+      "kpi": "Routing Time",
+      "formula": "Tempo (media + p95) per applicare regole business e determinare nodo logistico ottimale",
+      "fonte": "OMS",
+      "baseline": "Media 223 min · p95 1.257 min (~21 h)",
+      "target": "media ≤ 15 min · p95 ≤ 60 min",
+      "deadline": "19/11/2026",
+      "owners": [
+        "Marco Benasedo",
+        "Raul Simon"
+      ],
+      "valutazione": "critico",
+      "benchmark": "APQC 2026: conferma d'ordine mediana 1 ora lavorativa, top ≤ 45 min (campione prevalentemente B2B). Fornitori: disponibilità interrogata in 10 ms (Fluent, solo latenza di lettura).",
+      "criticita": "Un'assegnazione che richiede ore indica elaborazioni batch o code di attesa (pagamento, frode, orari dei nodi). Anche il solo avvio del routing supera la mediana APQC per la conferma dell'ordine.",
+      "target36": "media < 1 min · p95 < 5 min",
+      "benchmarkVal": "Mediana 60 min · top ≤ 45 min (APQC)"
+    },
+    {
+      "id": "k7",
+      "area": "Logistica",
+      "kpi": "Order Lead Time",
+      "formula": "Tempo (media + dev.std.) da conferma ordine sul sito a drop verso WMS/negozio",
+      "fonte": "OMS/WMS",
+      "baseline": "Media 319 min · dev. st. 937 min",
+      "target": "media ≤ 90 min · p95 ≤ 6 h",
+      "deadline": "19/11/2026",
+      "owners": [
+        "Marco Benasedo",
+        "Raul Simon"
+      ],
+      "valutazione": "critico",
+      "benchmark": "APQC 2026: conferma d'ordine top ≤ 45 min. WERC: ordini pronti per la spedizione in tempo, best-in-class ≥ 99,48%.",
+      "criticita": "Critico per la variabilità: il routing pesa circa il 70% del lead time medio (223 su 319 min). Coefficiente di variazione ≈ 2,9 con coda lunga: conviene comunicare mediana e p95 invece di media e deviazione standard.",
+      "target36": "media ≤ 30 min · p95 ≤ 2 h",
+      "benchmarkVal": "Top ≤ 45 min (APQC, conferma ordine)"
+    },
+    {
+      "id": "k8",
+      "area": "Logistica",
+      "kpi": "Order Touch Rate",
+      "formula": "N. ordini bloccati/modificati manualmente nel giorno / Tot. ordini gestiti dall'OMS",
+      "fonte": "OMS",
+      "baseline": "Da calcolare (deep dive)",
+      "target": "baseline in 3 mesi, poi ≤ 5%",
+      "deadline": "03/12/2026",
+      "owners": [
+        "Marco Benasedo",
+        "Raul Simon",
+        "Maja Sztekiel"
+      ],
+      "valutazione": "da-misurare",
+      "benchmark": "MRC/Visa 2025: in media il 23% degli ordini è rivisto manualmente per frode, solo il 3% presso i membri MRC. APQC: con più ordini evasi senza intervento umano il perfect order sale a 96 (contro 90).",
+      "criticita": "Da misurare con causali obbligatorie: frode, pagamento, indirizzo, errore di sistema, riassegnazione manuale.",
+      "target36": "≤ 2%",
+      "benchmarkVal": "23% medio · 3% membri MRC (revisione manuale per frode)"
+    },
+    {
+      "id": "k9",
+      "area": "Cliente",
+      "kpi": "OTIF",
+      "formula": "N. ordini consegnati integri entro data promessa / Tot. ordini con consegna prevista nel giorno",
+      "fonte": "OMS/WMS",
+      "baseline": "Da misurare",
+      "target": "≥ 92% (sopra la mediana APQC)",
+      "deadline": "19/11/2026",
+      "owners": [
+        "Luigi Barra",
+        "Gianpiero Cervellera"
+      ],
+      "valutazione": "da-misurare",
+      "benchmark": "APQC 2026: OTIF mediana 90%, top 95%. WERC: spedizioni puntuali ≥ 99,2%. Vettori USA nel picco 2025: 94–97% (ShipMatrix).",
+      "criticita": "Da misurare a livello di ordine: 'in full' significa tutte le spedizioni dell'ordine consegnate entro la data promessa.",
+      "target36": "≥ 95–97% (top quartile APQC)",
+      "benchmarkVal": "Mediana 90% · top 95% (APQC)"
+    },
+    {
+      "id": "k10",
+      "area": "Economico",
+      "kpi": "Costo per Ordine Gestito",
+      "formula": "(Costi OMS + costi operativi gestione ordine) / Tot. ordini gestiti",
+      "fonte": "Finance/IT",
+      "baseline": "",
+      "target": "",
+      "deadline": "Dopo business case",
+      "owners": []
+    },
+    {
+      "id": "k11",
+      "area": "Giacenze",
+      "kpi": "Safety Stock (buffer di sicurezza)",
+      "formula": "Numero di pezzi tenuti come margine di sicurezza per SKU/negozio, oltre lo stock realmente disponibile",
+      "fonte": "OMS/WMS",
+      "baseline": "Da rilevare",
+      "target": "2 pezzi (richiesta business, intervista Claudia Sogus)",
+      "owners": [],
+      "deadline": "Da definire"
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "r1",
+      "task": "Conferma incarico leadership",
+      "priority": "alta",
+      "start": "2026-07-15",
+      "end": "2026-08-28",
+      "status": "completato",
+      "dependsOn": [
+        "Nessuno"
+      ],
+      "owners": [
+        "Paolo Zanco"
+      ]
+    },
+    {
+      "id": "r2",
+      "task": "Assegnazione owner KPI (pool 7 nominativi)",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2026-07-15",
+      "end": "2026-07-26",
+      "status": "completato",
+      "dependsOn": [
+        "Nessuno"
+      ]
+    },
+    {
+      "id": "r3",
+      "task": "Raccolta e consolidamento dati KPI",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2026-07-27",
+      "end": "2026-11-13",
+      "status": "completato",
+      "dependsOn": [
+        "Assegnazione owner KPI (pool 7 nominativi)"
+      ]
+    },
+    {
+      "id": "r4",
+      "task": "Intervista Claudia Sogus (business input)",
+      "owners": [
+        "Marco Piantoni",
+        "Claudia Sogus"
+      ],
+      "priority": "media",
+      "start": "2026-07-27",
+      "end": "2026-08-28",
+      "status": "completato",
+      "dependsOn": [
+        "Nessuno"
+      ]
+    },
+    {
+      "id": "r7",
+      "task": "Call con BI: studio dettagli calcolo KPI",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2026-10-21",
+      "end": "2026-10-21",
+      "status": "completato",
+      "dependsOn": [
+        "Raccolta e consolidamento dati KPI"
+      ]
+    },
+    {
+      "id": "r8",
+      "task": "Aggiornamento con BI sul calcolo KPI",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2026-10-29",
+      "end": "2026-10-29",
+      "status": "completato",
+      "dependsOn": [
+        "Call con BI: studio dettagli calcolo KPI"
+      ]
+    },
+    {
+      "id": "r5",
+      "task": "Verifica completezza dati raccolti (riunione)",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2026-11-13",
+      "end": "2026-11-20",
+      "status": "completato",
+      "dependsOn": [
+        "Raccolta e consolidamento dati KPI",
+        "Intervista Claudia Sogus (business input)"
+      ]
+    },
+    {
+      "id": "r9",
+      "task": "Deep dive KPI Inventory Sync Time e Order Touch Rate",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2026-11-19",
+      "end": "2026-12-03",
+      "status": "completato",
+      "dependsOn": [
+        "Verifica completezza dati raccolti (riunione)"
+      ]
+    },
+    {
+      "id": "r10",
+      "task": "Applicazione benchmark ai KPI già calcolati",
+      "owners": [
+        "Marco Piantoni",
+        "Eugenio Frescura"
+      ],
+      "priority": "alta",
+      "start": "2026-11-19",
+      "end": "2026-12-03",
+      "status": "completato",
+      "dependsOn": [
+        "Verifica completezza dati raccolti (riunione)"
+      ]
+    },
+    {
+      "id": "r6",
+      "task": "Prima analisi dati raccolti",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2026-12-03",
+      "end": "2026-12-17",
+      "status": "completato",
+      "dependsOn": [
+        "Intervista Claudia Sogus (business input)",
+        "Deep dive KPI Inventory Sync Time e Order Touch Rate",
+        "Applicazione benchmark ai KPI già calcolati"
+      ]
+    },
+    {
+      "id": "r11",
+      "task": "Call con tutti (meeting di progetto)",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "status": "completato",
+      "dependsOn": [
+        "Prima analisi dati raccolti"
+      ]
+    },
+    {
+      "id": "r12",
+      "task": "Analisi impatto economico del gap tra risultati KPI e benchmark",
+      "owners": [
+        "Marco Piantoni",
+        "Eugenio Frescura",
+        "Luigi Barra",
+        "Claudia Sogus"
+      ],
+      "priority": "alta",
+      "start": "2027-01-07",
+      "end": "2027-01-07",
+      "status": "da-avviare",
+      "dependsOn": [
+        "Prima analisi dati raccolti"
+      ]
+    },
+    {
+      "id": "r13",
+      "task": "Call di gruppo",
+      "owners": [
+        "Marco Piantoni"
+      ],
+      "priority": "alta",
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "status": "da-avviare",
+      "dependsOn": [
+        "Analisi impatto economico del gap tra risultati KPI e benchmark"
+      ]
+    }
+  ],
+  "stakeholders": [
+    {
+      "id": "s1",
+      "nome": "Luigi Barra",
+      "ruolo": "Chief Supply Chain Officer",
+      "coinvolgimento": "Convocatore kick-off / Sponsor de facto"
+    },
+    {
+      "id": "s2",
+      "nome": "Marco Piantoni",
+      "ruolo": "Project Leader (in conferma)",
+      "coinvolgimento": "Leadership analisi KPI — conferma attesa entro WK30 (previo accordo con Paolo Zanco)"
+    },
+    {
+      "id": "s3",
+      "nome": "Eugenio Frescura",
+      "ruolo": "Proponente KPI",
+      "coinvolgimento": "Ha definito la proposta di KPI minimi da monitorare"
+    },
+    {
+      "id": "s4",
+      "nome": "Paolo Zanco",
+      "ruolo": "Stakeholder",
+      "coinvolgimento": "Validazione assegnazione leadership"
+    },
+    {
+      "id": "s5",
+      "nome": "Marco Benasedo",
+      "ruolo": "Stakeholder",
+      "coinvolgimento": "Partecipante kick-off"
+    },
+    {
+      "id": "s6",
+      "nome": "Claudia Sogus",
+      "ruolo": "Business Input",
+      "coinvolgimento": "Intervista dedicata per spunti di business aggiuntivo (WK31)"
+    },
+    {
+      "id": "s7",
+      "nome": "Raul Simon",
+      "ruolo": "Da chiarire",
+      "coinvolgimento": "Owner KPI (pool assegnazione)"
+    },
+    {
+      "id": "s8",
+      "nome": "Alberto Sala",
+      "ruolo": "Da chiarire",
+      "coinvolgimento": "Owner KPI (pool assegnazione)"
+    },
+    {
+      "id": "s9",
+      "nome": "Maja Sztekiel",
+      "ruolo": "Da chiarire",
+      "coinvolgimento": "Owner KPI (pool assegnazione)"
+    },
+    {
+      "id": "s10",
+      "nome": "Gianpiero Cervellera",
+      "ruolo": "Da definire",
+      "coinvolgimento": "Owner KPI (pool assegnazione)"
+    }
+  ],
+  "sistemi": [
+    {
+      "id": "sy1",
+      "sistema": "OMS attuale",
+      "ruolo": "Orchestrazione ordini omnichannel — oggetto della valutazione di sostituzione/upgrade"
+    },
+    {
+      "id": "sy2",
+      "sistema": ".com / Marketplace (MKT)",
+      "ruolo": "Canali di vendita online da sincronizzare con lo stock"
+    },
+    {
+      "id": "sy3",
+      "sistema": "WMS",
+      "ruolo": "Gestione magazzino — stock fisico teorico"
+    },
+    {
+      "id": "sy4",
+      "sistema": "Sistema negozi (\"XY\" / \"St3k\")",
+      "ruolo": "Stock fisico negozio — nome sistema da confermare"
+    },
+    {
+      "id": "sy5",
+      "sistema": "Calcolo stock disponibile",
+      "ruolo": "Necessità (da intervista Claudia Sogus): calcolo il più accurato e frequente possibile, per evitare assegnazioni multiple allo stesso negozio per mancanza di visibilità sullo stock reale."
+    },
+    {
+      "id": "sy6",
+      "sistema": "Stato ordine / tracking",
+      "ruolo": "Necessità (da intervista Claudia Sogus): aggiornamento dello stato ordine solido e allineato tra tutti i sistemi coinvolti (OMS, corrieri, negozi)."
+    },
+    {
+      "id": "sy7",
+      "sistema": "Consolidamento spedizioni",
+      "ruolo": "Necessità (da intervista Claudia Sogus): priorità ad accorpare le spedizioni per minimizzare il numero di pacchi per ordine (collegato al KPI Split Order Rate)."
+    },
+    {
+      "id": "sy8",
+      "sistema": "Gestione picchi di volume / code",
+      "ruolo": "Necessità (da intervista Claudia Sogus): l'OMS deve poter prioritizzare assegnazioni e attività in caso di picco di volume o coda; ipotesi di servizio a pagamento per il cliente per garantire priorità."
+    },
+    {
+      "id": "sy9",
+      "sistema": "Dashboard operativa",
+      "ruolo": "Necessità (da intervista Claudia Sogus): dashboard generale con indicazioni operative su problemi e ritardi in corso."
+    }
+  ],
+  "risks": [
+    {
+      "id": "rk1",
+      "rischio": "Sistema negozi non identificato con certezza (\"XY\" / \"St3k\")",
+      "categoria": "dati",
+      "impatto": "media",
+      "probabilita": "alta",
+      "mitigazione": "Confermare nome e owner del sistema entro WK31",
+      "stato": "aperto",
+      "owners": [
+        "Eugenio Frescura"
+      ]
+    },
+    {
+      "id": "rk2",
+      "rischio": "Ritardo nella conferma della leadership di progetto",
+      "categoria": "organizzativo",
+      "impatto": "media",
+      "probabilita": "media",
+      "mitigazione": "Sollecitare accordo Piantoni/Zanco entro WK30",
+      "owners": [
+        "Marco Piantoni",
+        "Paolo Zanco"
+      ],
+      "stato": "aperto"
+    },
+    {
+      "id": "rk3",
+      "rischio": "Dati storici KPI non disponibili o incompleti",
+      "categoria": "dati",
+      "impatto": "alta",
+      "probabilita": "media",
+      "mitigazione": "Setup dedicato di raccolta per i KPI privi di storico affidabile",
+      "owners": [
+        "Marco Benasedo",
+        "Raul Simon",
+        "Alberto Sala",
+        "Marco Piantoni"
+      ],
+      "stato": "aperto"
+    },
+    {
+      "id": "rk4",
+      "rischio": "Ritardi di consegna per negozi lenti nell'accettazione ordine o pacchi non ritirati dai corrieri, senza alert automatico",
+      "categoria": "organizzativo",
+      "impatto": "media",
+      "probabilita": "media",
+      "mitigazione": "Richiesta esplicita (intervista Claudia Sogus): il nuovo OMS deve generare alert automatici in questi casi per contenere l'impatto sul tempo di consegna finale.",
+      "owners": [],
+      "stato": "aperto"
+    }
+  ],
+  "raci": [
+    {
+      "id": "ra1",
+      "decisione": "Conferma incarico leadership progetto",
+      "responsible": [
+        "Marco Piantoni"
+      ],
+      "accountable": [
+        "Paolo Zanco"
+      ],
+      "consulted": [
+        "Luigi Barra"
+      ],
+      "informed": [
+        "Marco Benasedo",
+        "Claudia Sogus"
+      ]
+    },
+    {
+      "id": "ra2",
+      "decisione": "Approvazione budget OMS",
+      "accountable": [
+        "Luigi Barra"
+      ],
+      "consulted": [
+        "Paolo Zanco",
+        "Raul Simon",
+        "Claudia Sogus",
+        "Eugenio Frescura",
+        "Marco Piantoni"
+      ],
+      "informed": [
+        "Alberto Sala",
+        "Claudia Sogus",
+        "Maja Sztekiel"
+      ],
+      "responsible": [
+        "Marco Benasedo"
+      ]
+    },
+    {
+      "id": "ra3",
+      "decisione": "Scelta vendor/soluzione OMS",
+      "responsible": [
+        "Paolo Zanco",
+        "Luigi Barra",
+        "Marco Benasedo",
+        "Eugenio Frescura",
+        "Marco Piantoni"
+      ],
+      "accountable": [
+        "Luigi Barra"
+      ],
+      "consulted": [
+        "Paolo Zanco",
+        "Luigi Barra",
+        "Marco Benasedo",
+        "Raul Simon",
+        "Alberto Sala",
+        "Claudia Sogus",
+        "Maja Sztekiel",
+        "Eugenio Frescura",
+        "Marco Piantoni"
+      ],
+      "informed": [
+        "Alberto Sala",
+        "Claudia Sogus",
+        "Maja Sztekiel"
+      ]
+    }
+  ],
+  "business": [
+    {
+      "id": "b1",
+      "voce": "Implementazione / System Integration",
+      "categoria": "capex",
+      "asis": "—",
+      "tobe": "Da benchmark mercato"
+    },
+    {
+      "id": "b2",
+      "voce": "Licenza software OMS (annua)",
+      "categoria": "opex",
+      "asis": "Dato mancante",
+      "tobe": "Da benchmark mercato"
+    },
+    {
+      "id": "b3",
+      "voce": "Manutenzione e supporto (annuo)",
+      "categoria": "opex",
+      "asis": "Dato mancante",
+      "tobe": "Da benchmark mercato"
+    },
+    {
+      "id": "b4",
+      "voce": "Volume ordini/giorno",
+      "categoria": "kpi",
+      "asis": "Dato mancante",
+      "tobe": "—"
+    },
+    {
+      "id": "b5",
+      "voce": "Costo per Ordine Gestito",
+      "categoria": "kpi",
+      "asis": "Dato mancante",
+      "tobe": "Da stimare post KPI"
+    },
+    {
+      "id": "b6",
+      "voce": "Overselling Rate",
+      "categoria": "kpi",
+      "asis": "In raccolta (WK31→)",
+      "tobe": "Target da definire"
+    },
+    {
+      "id": "b7",
+      "voce": "OTIF",
+      "categoria": "kpi",
+      "asis": "In raccolta (WK31→)",
+      "tobe": "Target da definire"
+    }
+  ],
+  "vendor": [
+    {
+      "id": "v1",
+      "vendor": "Da definire",
+      "fit": "media",
+      "integrazione": "media",
+      "costo": "Da definire",
+      "note": "Sezione da popolare dopo lo studio di fattibilità",
+      "stato": "da-valutare"
+    }
+  ],
+  "log": [
+    {
+      "date": "17/12/2026",
+      "text": "Pianificate due nuove attività: il 07/01/2027 analisi dell'impatto economico del gap tra i risultati dei KPI e i benchmark (Marco Piantoni con Eugenio Frescura, Luigi Barra e Claudia Sogus) e il 15/01/2027 call di gruppo."
+    },
+    {
+      "date": "17/12/2026",
+      "text": "🔧 Roadmap — \"Call con tutti (meeting di progetto)\": Stato da \"Da avviare\" a \"Completato\""
+    },
+    {
+      "date": "17/12/2026",
+      "text": "🔧 Roadmap — \"Prima analisi dati raccolti\": Stato da \"Da avviare\" a \"Completato\""
+    },
+    {
+      "date": "17/12/2026",
+      "text": "🔧 Roadmap — \"Applicazione benchmark ai KPI già calcolati\": Stato da \"In corso\" a \"Completato\""
+    },
+    {
+      "date": "17/12/2026",
+      "text": "🔧 Roadmap — \"Deep dive KPI Inventory Sync Time e Order Touch Rate\": Stato da \"In corso\" a \"Completato\""
+    },
+    {
+      "date": "19/11/2026",
+      "text": "🔧 KPI — OTIF: baseline segnata \"Da misurare\" (numero non ancora disponibile). Nel tab Benchmark KPI separate le colonne Boggi 2026, Benchmark, Obiettivo a 12 mesi e Obiettivo a 24–36 mesi, con colori in base al grado di criticità."
+    },
+    {
+      "date": "19/11/2026",
+      "text": "📈 Benchmark KPI — integrati nella Board i dati del report \"Benchmark accademici e di settore per i KPI dell'OMS\" (9/11/2026) e della presentazione OMS Performance Review: valori Boggi 2026, riferimenti esterni, valutazione e target a 12 e 24–36 mesi. Critici: Store Rejection Rate (27,1%), Routing Time (223 min medi, p95 ~21 h), Overselling (3,25%) e variabilità dell'Order Lead Time; da scomporre il Disallineamento (2,04%); da misurare Inventory Sync Time, Order Touch Rate e OTIF. Aggiunto il KPI Warehouse Rejection Rate (4,48%). Metriche guida proposte: Store Rejection Rate e Routing Time p95. I target sono proposte da validare con il team e con i fornitori."
+    },
+    {
+      "date": "19/11/2026",
+      "text": "🔧 KPI — segnati come mancanti (numeri non ancora disponibili) Inventory Sync Time e Order Touch Rate: baseline \"Da calcolare (deep dive)\", scadenza 03/12/2026."
+    },
+    {
+      "date": "19/11/2026",
+      "text": "Nuova call con tutti fissata per il 17/12/2026. Prima analisi dati raccolti spostata a 03/12–17/12/2026, dopo deep dive e benchmark."
+    },
+    {
+      "date": "19/11/2026",
+      "text": "Aggiunte in roadmap due attività in parallelo, entro il 03/12/2026: deep dive sui KPI Inventory Sync Time (tempo tra vendita e aggiornamento della giacenza esposta) e Order Touch Rate (interventi manuali del customer care); applicazione dei benchmark ai KPI già calcolati (Marco Piantoni + Eugenio Frescura)."
+    },
+    {
+      "date": "19/11/2026",
+      "text": "🔧 Roadmap — \"Verifica completezza dati raccolti (riunione)\": Stato da \"In corso\" a \"Completato\""
+    },
+    {
+      "date": "19/11/2026",
+      "text": "🔧 KPI — scadenze aggiornate al 19/11/2026 (riunione di verifica completezza dati) per 9 KPI, in precedenza WK31/WK35. Al 12/11 numeri disponibili per tutti i KPI richiesti tranne 2."
+    },
+    {
+      "date": "19/11/2026",
+      "text": "🔧 Roadmap — \"Verifica completezza dati raccolti (riunione)\": Stato da \"Da avviare\" a \"In corso\""
+    },
+    {
+      "date": "19/11/2026",
+      "text": "🔧 Roadmap — \"Raccolta e consolidamento dati KPI\": Stato da \"In corso\" a \"Completato\""
+    },
+    {
+      "date": "19/11/2026",
+      "text": "🔧 Roadmap — \"Aggiornamento con BI sul calcolo KPI\": Stato da \"Da avviare\" a \"Completato\""
+    },
+    {
+      "date": "13/11/2026",
+      "text": "Il prossimo meeting con tutti i partecipanti al progetto è fissato per il 19/11/2026."
+    },
+    {
+      "date": "12/11/2026",
+      "text": "Al 12/11 è stato ottenuto il calcolo e i relativi numeri per tutti i KPI richiesti, ad eccezione di 2."
+    },
+    {
+      "date": "22/10/2026",
+      "text": "A metà novembre è previsto un nuovo incontro con tutti i partecipanti al progetto."
+    },
+    {
+      "date": "22/10/2026",
+      "text": "🔧 Roadmap — \"Conferma incarico leadership\": Stato da \"In corso\" a \"Completato\""
+    },
+    {
+      "date": "22/10/2026",
+      "text": "🔧 Roadmap — \"Prima analisi dati raccolti\": Fine da \"06/11/2026\" a \"04/12/2026\""
+    },
+    {
+      "date": "22/10/2026",
+      "text": "🔧 Roadmap — \"Prima analisi dati raccolti\": Inizio da \"23/10/2026\" a \"20/11/2026\""
+    },
+    {
+      "date": "22/10/2026",
+      "text": "🔧 Roadmap — \"Verifica completezza dati raccolti (riunione)\": Fine da \"23/10/2026\" a \"20/11/2026\""
+    },
+    {
+      "date": "22/10/2026",
+      "text": "🔧 Roadmap — \"Verifica completezza dati raccolti (riunione)\": Inizio da \"16/10/2026\" a \"13/11/2026\""
+    },
+    {
+      "date": "22/10/2026",
+      "text": "🔧 Roadmap — \"Raccolta e consolidamento dati KPI\": Fine da \"16/10/2026\" a \"13/11/2026\""
+    },
+    {
+      "date": "21/10/2026",
+      "text": "Svolta call con BI per lo studio di dettaglio del calcolo dei KPI. Prossimo aggiornamento con BI fissato per il 29/10/2026. Roadmap/Gantt aggiornati con la call (completata) e con la milestone di aggiornamento del 29/10."
+    },
+    {
+      "date": "27/08/2026",
+      "text": "Completata intervista a Claudia Sogus (business input) su necessità operative per il nuovo OMS. Punti salienti: (1) calcolo stock disponibile il più accurato e frequente possibile, per evitare assegnazioni multiple allo stesso negozio; (2) riduzione della safety stock, idealmente a 2 pezzi; (3) aggiornamento stato ordine solido e allineato tra sistemi; (4) priorità ad accorpare le spedizioni per minimizzare il numero di pacchi; (5) necessità di alert per negozi lenti nell'accettazione o pacchi non ritirati dai corrieri; (6) OMS che prioritizzi assegnazioni/attività in caso di picco volumi o coda, ipotesi di servizio a pagamento per il cliente; (7) dashboard operativa generale su problemi e ritardi. Aggiunte righe corrispondenti in Sistemi & Pain Point, KPI e Rischi; attività Roadmap segnata come completata."
+    },
+    {
+      "date": "31/07/2026",
+      "text": "🔧 Roadmap — \"Raccolta e consolidamento dati KPI\": Stato da \"Da avviare\" a \"In corso\""
+    },
+    {
+      "date": "31/07/2026",
+      "text": "🔧 Roadmap — \"Intervista Claudia Sogus (business input)\": Stato da \"Da avviare\" a \"In corso\""
+    },
+    {
+      "date": "31/07/2026",
+      "text": "🔧 Roadmap — \"Prima analisi dati raccolti\": Fine da \"23/10/2026\" a \"06/11/2026\""
+    },
+    {
+      "date": "31/07/2026",
+      "text": "🔧 Roadmap — \"Prima analisi dati raccolti\": Inizio da \"14/09/2026\" a \"23/10/2026\""
+    },
+    {
+      "date": "31/07/2026",
+      "text": "🔧 Roadmap — \"Verifica completezza dati raccolti (riunione)\": Fine da \"16/10/2026\" a \"23/10/2026\""
+    },
+    {
+      "date": "31/07/2026",
+      "text": "🔧 Roadmap — \"Verifica completezza dati raccolti (riunione)\": Inizio da \"11/09/2026\" a \"16/10/2026\""
+    },
+    {
+      "date": "15/07/2026",
+      "text": "Ristrutturata la Project Board: aggiunte le sezioni Registro Rischi, Matrice RACI e Vendor/Opzioni OMS; aggiunte colonne Baseline/Target ai KPI e Dipendenze al Roadmap; Stakeholder e Sistemi resi editabili come le altre sezioni; Business Case riorganizzato in ottica CAPEX/OPEX/KPI. Motore di tabella unificato per tutte le sezioni editabili."
+    },
+    {
+      "date": "15/07/2026",
+      "text": "Definito il pool di 9 risorse assegnabili come owner (KPI, Roadmap, Rischi, RACI): Paolo Zanco, Luigi Barra, Marco Benasedo, Raul Simon, Alberto Sala, Claudia Sogus, Maja Sztekiel, Eugenio Frescura, Marco Piantoni. Assegnazione riga-per-riga gestita direttamente in questa app."
+    },
+    {
+      "date": "15/07/2026",
+      "text": "L'assegnazione owner KPI non sarà univoca ma per singolo KPI — persone diverse possono coprire raccolta dato e calcolo/validazione a seconda dell'area. Deadline target assegnazione: entro WK30 (26/07/2026)."
+    },
+    {
+      "date": "14/07/2026",
+      "text": "Kick-off OMS: avviata analisi KPI proposti da Eugenio Frescura. Leadership assegnata (in attesa di conferma) a Marco Piantoni, previo accordo con Paolo Zanco. Coinvolgimento di Claudia Sogus per input di business aggiuntivo."
+    }
+  ]
+}
