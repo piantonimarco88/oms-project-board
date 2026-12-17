@@ -3,20 +3,20 @@
     {
       "id": "k1",
       "area": "Giacenze",
-      "kpi": "Overselling Rate",
+      "kpi": "Overselling Rate (Order Cancellation Rate)",
       "formula": "N. ordini non completi per mancanza stock nel giorno / Tot. ordini acquisiti nel giorno",
       "fonte": "OMS",
-      "baseline": "3,25%",
-      "target": "≤ 2,0%",
+      "baseline": "1,9%",
+      "target": "≤ 1%",
       "deadline": "19/11/2026",
       "owners": [
         "Marco Benasedo",
         "Raul Simon"
       ],
-      "valutazione": "critico",
+      "valutazione": "media",
       "benchmark": "Fornitori (OneStock): Jigsaw < 2%, TFG London < 0,5% di cancellazioni online. Accademico: case study < 2% con sync real-time (fonte debole).",
-      "criticita": "Circa 1 ordine su 31 viene annullato, contro valori sotto il 2% dichiarati per retailer fashion UK con OMS moderni. Con un disallineamento del 2% la causa più probabile è la latenza (routing e sync).",
-      "target36": "≤ 1,0% (best practice ≤ 0,5%)",
+      "criticita": "Quasi il doppio del target (1,9% contro ≤ 1%). Già sotto il 2% dichiarato da Jigsaw ma ancora sopra TFG London (< 0,5%). La causa più probabile resta la latenza (routing e sync dello stock).",
+      "target36": "≤ 0,5% (best practice)",
       "benchmarkVal": "< 2% (Jigsaw) · < 0,5% (TFG London)"
     },
     {
@@ -25,16 +25,16 @@
       "kpi": "Inventory Sync Time",
       "formula": "Tempo (media + p95) tra vendita/reso e aggiornamento stock pubblicato su .com/MKT",
       "fonte": "OMS log",
-      "baseline": "Da calcolare (deep dive)",
+      "baseline": "Media 378 min · p95 480 min (calcolo una tantum)",
       "target": "media ≤ 5 min · p95 ≤ 15 min",
       "deadline": "03/12/2026",
       "owners": [
         "Marco Benasedo",
         "Raul Simon"
       ],
-      "valutazione": "da-misurare",
+      "valutazione": "molto-alta",
       "benchmark": "Fornitori: gli OMS tradizionali sincronizzano lo stock dei negozi ogni ora o una volta al giorno; soluzioni a eventi in ~5 min (Pipe17); casi sotto i 5 s (claim di prodotto, fonti deboli).",
-      "criticita": "Prima va strumentata la misura: timestamp evento → stock pubblicato su .com e marketplace.",
+      "criticita": "Circa 75 volte il target: è il KPI più lontano dal benchmark. Somma dei due tratti XY→BDW (3,43 h) e BDW→ECOM (2,91 h) = 6,3 h di media; il p95 (~8,0 h) è ricavato dalla dev. st. del totale (1,01 h). Campione di 22 eventi, escluso l'evento anomalo del 02/12, ritenuto sufficiente (precisione ~20 min su BDW→ECOM, ~24 min su XY→BDW). Da verificare se il 02/12 ci sono stati problemi nel passaggio dati da XY a BDW.",
       "target36": "media ≤ 60 s · p95 ≤ 5 min (event-driven)",
       "benchmarkVal": "Ogni ora o giornaliero (OMS tradizionali) · ~5 min (a eventi)"
     },
@@ -51,9 +51,9 @@
         "Marco Benasedo",
         "Raul Simon"
       ],
-      "valutazione": "da-migliorare",
+      "valutazione": "media",
       "benchmark": "WERC: accuratezza best-in-class del magazzino ≥ 99,8% (discrepanza ≤ 0,2%). Negozi: 63% → 95% di accuratezza con RFID (Auburn RFID Lab); 65% di record inaccurati (DeHoratius & Raman 2008).",
-      "criticita": "Da scomporre per nodo: per il magazzino il 2,04% è sopra la soglia best-in-class WERC (0,2%); per i negozi sarebbe ottimo ma non è coerente con un rifiuto del 27,1%. Serve il dato separato per nodo (WMS, XY, St3k) e la verifica del campione contato.",
+      "criticita": "Da scomporre per nodo: per il magazzino il 2,04% è sopra la soglia best-in-class WERC (0,2%); per i negozi sarebbe ottimo ma non è coerente con un rifiuto del 16,5%. Serve il dato separato per nodo (WMS, XY, St3k) e la verifica del campione contato. Non compreso nell'ultimo aggiornamento KPI disponibili su QLIK.",
       "target36": "magazzino ≤ 0,2% (WERC) · negozi ≤ 2% (con RFID)",
       "benchmarkVal": "Magazzino ≤ 0,2% (WERC) · negozi con RFID ~5%"
     },
@@ -63,16 +63,16 @@
       "kpi": "Split Order Rate",
       "formula": "N. ordini splittati in ≥2 spedizioni nel giorno / Tot. ordini gestiti nel giorno",
       "fonte": "OMS",
-      "baseline": "15,5%",
-      "target": "≤ 12%",
+      "baseline": "13,8%",
+      "target": "≤ 10%",
       "deadline": "19/11/2026",
       "owners": [
         "Marco Benasedo",
         "Raul Simon"
       ],
-      "valutazione": "da-migliorare",
+      "valutazione": "media",
       "benchmark": "Nessun benchmark accademico. Prassi 3PL: < 5–8% 'sano' (fonte debole, riferita a magazzini senza negozi).",
-      "criticita": "Con il ship-from-store uno split più alto è fisiologico, ma va riletto sui soli ordini multi-capo. Una parte è probabilmente generata dai rifiuti dei negozi.",
+      "criticita": "Circa 4 punti sopra il target (13,8% contro ≤ 10%). Con il ship-from-store uno split più alto è fisiologico, ma va riletto sui soli ordini multi-capo; una parte è probabilmente generata dai rifiuti dei negozi.",
       "target36": "≤ 10%",
       "benchmarkVal": "< 5–8% (prassi 3PL, fonte debole)"
     },
@@ -82,17 +82,17 @@
       "kpi": "Store Rejection Rate",
       "formula": "N. rifiuti da personale negozio nel giorno / Tot. ordini indirizzati a negozio",
       "fonte": "OMS + store ops",
-      "baseline": "27,1%",
-      "target": "≤ 12%",
+      "baseline": "16,5%",
+      "target": "≤ 5%",
       "deadline": "19/11/2026",
       "owners": [
         "Marco Piantoni"
       ],
-      "valutazione": "critico",
-      "benchmark": "Das et al. 2022: pick failure fino al 20% in retailer USA di fascia alta; altri studi: successo del picking 35–60%. Riferimento interno: rifiuto magazzino 4,48%.",
-      "criticita": "Supera anche il valore massimo osservato in letteratura (20%) ed è 6 volte il tasso del magazzino. È il KPI con il maggiore effetto a cascata su overselling, split, lead time e OTIF.",
+      "valutazione": "alta",
+      "benchmark": "Das et al. 2022: pick failure fino al 20% in retailer USA di fascia alta; altri studi: successo del picking 35–60%. Riferimento interno: rifiuto magazzino 3,4%.",
+      "criticita": "Quasi 5 volte il rifiuto del magazzino (16,5% contro 3,4%) e oltre 3 volte il target. Rientra nel massimo osservato in letteratura (20%) ma resta il KPI con il maggiore effetto a cascata su overselling, split, lead time e OTIF.",
       "target36": "≤ 5% (allineato al magazzino)",
-      "benchmarkVal": "Max 20% (Das et al. 2022) · magazzino Boggi 4,48%"
+      "benchmarkVal": "Max 20% (Das et al. 2022) · magazzino Boggi 3,4%"
     },
     {
       "id": "k12",
@@ -100,13 +100,13 @@
       "kpi": "Warehouse Rejection Rate",
       "formula": "N. rifiuti da magazzino nel giorno / Tot. ordini indirizzati a magazzino",
       "fonte": "OMS",
-      "baseline": "4,48%",
+      "baseline": "3,4%",
       "target": "≤ 2%",
       "owners": [],
       "deadline": "19/11/2026",
-      "valutazione": "da-migliorare",
+      "valutazione": "media-alta",
       "benchmark": "WERC: order fill rate best-in-class ≥ 99,2% (rifiuto o mancata evasione equivalente ≤ 0,8%).",
-      "criticita": "Oltre 5 volte la soglia best-in-class e sopra il disallineamento misurato: pesano anche capi danneggiati, ubicazioni errate e riserve non allineate.",
+      "criticita": "Oltre 4 volte il best-in-class WERC (0,8%) e oltre una volta e mezza il target. Pesano anche capi danneggiati, ubicazioni errate e riserve non allineate.",
       "target36": "≤ 0,8% (best-in-class WERC)",
       "benchmarkVal": "≤ 0,8% (WERC best-in-class)"
     },
@@ -116,16 +116,16 @@
       "kpi": "Routing Time",
       "formula": "Tempo (media + p95) per applicare regole business e determinare nodo logistico ottimale",
       "fonte": "OMS",
-      "baseline": "Media 223 min · p95 1.257 min (~21 h)",
+      "baseline": "Media 188 min · p95 1.019 min (~17 h)",
       "target": "media ≤ 15 min · p95 ≤ 60 min",
       "deadline": "19/11/2026",
       "owners": [
         "Marco Benasedo",
         "Raul Simon"
       ],
-      "valutazione": "critico",
+      "valutazione": "alta",
       "benchmark": "APQC 2026: conferma d'ordine mediana 1 ora lavorativa, top ≤ 45 min (campione prevalentemente B2B). Fornitori: disponibilità interrogata in 10 ms (Fluent, solo latenza di lettura).",
-      "criticita": "Un'assegnazione che richiede ore indica elaborazioni batch o code di attesa (pagamento, frode, orari dei nodi). Anche il solo avvio del routing supera la mediana APQC per la conferma dell'ordine.",
+      "criticita": "Media oltre 12 volte il target (188 contro ≤ 15 min) e p95 di circa 17 ore. Un'assegnazione che richiede ore indica elaborazioni batch o code di attesa (pagamento, frode, orari dei nodi); già il solo avvio del routing supera la mediana APQC per la conferma dell'ordine.",
       "target36": "media < 1 min · p95 < 5 min",
       "benchmarkVal": "Mediana 60 min · top ≤ 45 min (APQC)"
     },
@@ -135,38 +135,70 @@
       "kpi": "Order Lead Time",
       "formula": "Tempo (media + dev.std.) da conferma ordine sul sito a drop verso WMS/negozio",
       "fonte": "OMS/WMS",
-      "baseline": "Media 319 min · dev. st. 937 min",
+      "baseline": "Media 261 min · dev. st. 689 min",
       "target": "media ≤ 90 min · p95 ≤ 6 h",
       "deadline": "19/11/2026",
       "owners": [
         "Marco Benasedo",
         "Raul Simon"
       ],
-      "valutazione": "critico",
+      "valutazione": "alta",
       "benchmark": "APQC 2026: conferma d'ordine top ≤ 45 min. WERC: ordini pronti per la spedizione in tempo, best-in-class ≥ 99,48%.",
-      "criticita": "Critico per la variabilità: il routing pesa circa il 70% del lead time medio (223 su 319 min). Coefficiente di variazione ≈ 2,9 con coda lunga: conviene comunicare mediana e p95 invece di media e deviazione standard.",
+      "criticita": "Media quasi 3 volte il target (261 contro ≤ 90 min) con variabilità molto alta (dev. st. 689 min, coda lunga). Il routing pesa circa il 70% del lead time medio (188 su 261 min): conviene comunicare mediana e p95 invece di media e deviazione standard.",
       "target36": "media ≤ 30 min · p95 ≤ 2 h",
       "benchmarkVal": "Top ≤ 45 min (APQC, conferma ordine)"
     },
     {
       "id": "k8",
       "area": "Logistica",
-      "kpi": "Order Touch Rate",
+      "kpi": "Manual Order Touch Rate",
       "formula": "N. ordini bloccati/modificati manualmente nel giorno / Tot. ordini gestiti dall'OMS",
       "fonte": "OMS",
-      "baseline": "Da calcolare (deep dive)",
-      "target": "baseline in 3 mesi, poi ≤ 5%",
+      "baseline": "2,75%",
+      "target": "≤ 2%",
       "deadline": "03/12/2026",
       "owners": [
         "Marco Benasedo",
         "Raul Simon",
         "Maja Sztekiel"
       ],
-      "valutazione": "da-misurare",
+      "valutazione": "media-bassa",
       "benchmark": "MRC/Visa 2025: in media il 23% degli ordini è rivisto manualmente per frode, solo il 3% presso i membri MRC. APQC: con più ordini evasi senza intervento umano il perfect order sale a 96 (contro 90).",
-      "criticita": "Da misurare con causali obbligatorie: frode, pagamento, indirizzo, errore di sistema, riassegnazione manuale.",
+      "criticita": "Poco sopra il target (2,75% contro ≤ 2%). Calcolo aggiornato in QLIK da Alberto Sala, ora più coerente con la realtà sperimentata; il valore precedente (0,012%) è stato scartato perché contava solo le modifiche manuali e non gli ordini bloccati per frode, pagamento o indirizzo.",
       "target36": "≤ 2%",
       "benchmarkVal": "23% medio · 3% membri MRC (revisione manuale per frode)"
+    },
+    {
+      "id": "k13",
+      "area": "Giacenze",
+      "kpi": "Cancelled Quantity Rate",
+      "formula": "Quantità annullata nel periodo / Quantità totale ordinata nel periodo",
+      "fonte": "QLIK",
+      "baseline": "1,6%",
+      "target": "≤ 0,8%",
+      "target36": "≤ 0,8%",
+      "owners": [],
+      "deadline": "19/11/2026",
+      "valutazione": "media",
+      "benchmarkVal": "Nessun benchmark disponibile",
+      "benchmark": "Nessun riferimento esterno individuato nei report; target proposto internamente (Eugenio Frescura).",
+      "criticita": "Il doppio del target (1,6% contro ≤ 0,8%)."
+    },
+    {
+      "id": "k14",
+      "area": "Cliente",
+      "kpi": "CS Recovery Rate",
+      "formula": "N. ordini salvati con intervento del Customer Service / Tot. ordini",
+      "fonte": "QLIK",
+      "baseline": "3,32%",
+      "target": "≤ 1%",
+      "target36": "≤ 1%",
+      "owners": [],
+      "deadline": "19/11/2026",
+      "valutazione": "media",
+      "benchmarkVal": "Nessun benchmark disponibile",
+      "benchmark": "Nessun riferimento esterno individuato nei report; target proposto internamente (Eugenio Frescura).",
+      "criticita": "Circa 1 ordine su 30 ha richiesto l'intervento del Customer Service per essere salvato (3,32% contro ≤ 1%)."
     },
     {
       "id": "k9",
@@ -175,7 +207,7 @@
       "formula": "N. ordini consegnati integri entro data promessa / Tot. ordini con consegna prevista nel giorno",
       "fonte": "OMS/WMS",
       "baseline": "Da misurare",
-      "target": "≥ 92% (sopra la mediana APQC)",
+      "target": "≥ 95%",
       "deadline": "19/11/2026",
       "owners": [
         "Luigi Barra",
@@ -183,7 +215,7 @@
       ],
       "valutazione": "da-misurare",
       "benchmark": "APQC 2026: OTIF mediana 90%, top 95%. WERC: spedizioni puntuali ≥ 99,2%. Vettori USA nel picco 2025: 94–97% (ShipMatrix).",
-      "criticita": "Da misurare a livello di ordine: 'in full' significa tutte le spedizioni dell'ordine consegnate entro la data promessa.",
+      "criticita": "KPI mancante: % di ordini omnichannel consegnati nel rispetto della promessa fatta al cliente sul sito. Da misurare a livello di ordine: 'in full' significa tutte le spedizioni dell'ordine consegnate entro la data promessa.",
       "target36": "≥ 95–97% (top quartile APQC)",
       "benchmarkVal": "Mediana 90% · top 95% (APQC)"
     },
@@ -697,6 +729,10 @@
     }
   ],
   "log": [
+    {
+      "date": "17/12/2026",
+      "text": "📈 Benchmark KPI — aggiornati con i valori calcolati su QLIK (media set–ott–nov 2026) e le valutazioni di criticità riportate da Eugenio Frescura. Alta: Store Rejection Rate (16,5%, target ≤ 5%), Order Lead Time (261 min, target ≤ 90), Routing Time (188 min, p95 1.019 min, target ≤ 15 min). Molto alta: Inventory Sync Time (378 min, p95 480 min, calcolo una tantum, circa 75 volte il target di 5 min). Media-alta: Warehouse Rejection Rate (3,4%). Media: Overselling (1,9%), Cancelled Quantity Rate (1,6%), Split Order Rate (13,8%), CS Recovery Rate (3,32%). Media-bassa: Manual Order Touch Rate (2,75%, calcolo aggiornato da Alberto Sala). OTIF ancora da misurare, target ≥ 95%. Aggiunti i KPI Cancelled Quantity Rate e CS Recovery Rate."
+    },
     {
       "date": "17/12/2026",
       "text": "Pianificate due nuove attività: il 07/01/2027 analisi dell'impatto economico del gap tra i risultati dei KPI e i benchmark (Marco Piantoni con Eugenio Frescura, Luigi Barra e Claudia Sogus) e il 15/01/2027 call di gruppo."

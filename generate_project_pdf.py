@@ -37,9 +37,8 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ---- Mappe etichette (allineate a quelle della Project Board HTML) ----
 LEVEL_LABELS = {"alta": "Alta", "media": "Media", "bassa": "Bassa"}
-BENCH_LABELS = {"critico": "Critico", "da-migliorare": "Da migliorare", "in-linea": "In linea", "da-misurare": "Da misurare"}
-BENCH_COLORS = {"critico": colors.HexColor("#fbe0de"), "da-migliorare": colors.HexColor("#fcefd2"),
-                "in-linea": colors.HexColor("#dff2e5"), "da-misurare": colors.HexColor("#eceff3")}
+BENCH_LABELS = {"molto-alta": "Molto alta", "alta": "Alta", "media-alta": "Media-alta", "media": "Media", "media-bassa": "Media-bassa", "bassa": "Bassa", "da-misurare": "Da misurare"}
+BENCH_COLORS = {"molto-alta": colors.HexColor("#f4c2bf"), "alta": colors.HexColor("#fbe0de"), "media-alta": colors.HexColor("#fde3cf"), "media": colors.HexColor("#fcefd2"), "media-bassa": colors.HexColor("#f3f3cf"), "bassa": colors.HexColor("#dff2e5"), "da-misurare": colors.HexColor("#eceff3")}
 STATUS_LABELS = {"da-avviare": "Da avviare", "in-corso": "In corso", "completato": "Completato"}
 RISK_CATEGORY_LABELS = {"tecnico": "Tecnico", "organizzativo": "Organizzativo", "dati": "Dati", "fornitore": "Fornitore"}
 RISK_STATUS_LABELS = {"aperto": "Aperto", "mitigato": "Mitigato", "chiuso": "Chiuso"}
@@ -255,7 +254,7 @@ def build_pdf(output_path="OMS_Project_Summary.pdf"):
     if bm:
         story.append(PageBreak())
         story.append(Paragraph("Benchmark &amp; Criticita' KPI", h2_style))
-        rows = [["KPI", "Boggi 2026", "Benchmark", "Stato", "Obiettivo 12 mesi", "Obiettivo 24-36 mesi", "Criticita' / lettura", "Fonti e riferimenti"]]
+        rows = [["KPI", "Boggi 2026", "Benchmark", "Criticita'", "Obiettivo 12 mesi", "Obiettivo 24-36 mesi", "Criticita' / lettura", "Fonti e riferimenti"]]
         extra = []
         for i, k in enumerate(bm, start=1):
             rows.append([k["kpi"], k.get("baseline") or "-", k.get("benchmarkVal") or "-",

@@ -79,18 +79,24 @@
   .tab-btn.active{background:var(--navy); color:#fff; border-color:var(--navy);}
   .bm-legend{font-size:0.78rem; color:var(--text-light); margin:8px 0;}
   .bm-dot{display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:middle; margin-right:3px;}
-  .bm-critico{background:#d9534f;} .bm-da-migliorare{background:#e8a33d;} .bm-in-linea{background:#4fa36b;} .bm-da-misurare{background:#9aa3b2;}
+  .bm-molto-alta{background:#b9302b;} .bm-alta{background:#d9534f;} .bm-media-alta{background:#ea7a2f;} .bm-media{background:#e8a33d;} .bm-media-bassa{background:#b9b93a;} .bm-bassa{background:#4fa36b;} .bm-da-misurare{background:#9aa3b2;}
   #benchmark-view td.bm-c-meas{font-weight:700;}
-  #benchmark-view td.bm-v-critico{background:#fbe0de; box-shadow:inset 4px 0 0 #d9534f;}
-  #benchmark-view td.bm-v-da-migliorare{background:#fcefd2; box-shadow:inset 4px 0 0 #e8a33d;}
-  #benchmark-view td.bm-v-in-linea{background:#dff2e5; box-shadow:inset 4px 0 0 #4fa36b;}
+  #benchmark-view td.bm-v-molto-alta{background:#f4c2bf; box-shadow:inset 4px 0 0 #b9302b;}
+  #benchmark-view td.bm-v-alta{background:#fbe0de; box-shadow:inset 4px 0 0 #d9534f;}
+  #benchmark-view td.bm-v-media-alta{background:#fde3cf; box-shadow:inset 4px 0 0 #ea7a2f;}
+  #benchmark-view td.bm-v-media{background:#fcefd2; box-shadow:inset 4px 0 0 #e8a33d;}
+  #benchmark-view td.bm-v-media-bassa{background:#f3f3cf; box-shadow:inset 4px 0 0 #b9b93a;}
+  #benchmark-view td.bm-v-bassa{background:#dff2e5; box-shadow:inset 4px 0 0 #4fa36b;}
   #benchmark-view td.bm-v-da-misurare{background:#eceff3; box-shadow:inset 4px 0 0 #9aa3b2;}
+  #benchmark-view td.bm-v-molto-alta .edit-input, #benchmark-view td.bm-v-molto-alta .edit-select{color:#7a1612;}
+  #benchmark-view td.bm-v-alta .edit-input, #benchmark-view td.bm-v-alta .edit-select{color:#8f2a26;}
+  #benchmark-view td.bm-v-media-alta .edit-input, #benchmark-view td.bm-v-media-alta .edit-select{color:#8a4210;}
+  #benchmark-view td.bm-v-media .edit-input, #benchmark-view td.bm-v-media .edit-select{color:#7a5300;}
+  #benchmark-view td.bm-v-media-bassa .edit-input, #benchmark-view td.bm-v-media-bassa .edit-select{color:#5d5d10;}
+  #benchmark-view td.bm-v-bassa .edit-input, #benchmark-view td.bm-v-bassa .edit-select{color:#276b3f;}
+  #benchmark-view td.bm-v-da-misurare .edit-input, #benchmark-view td.bm-v-da-misurare .edit-select{color:#4b5565;}
   #benchmark-view td.bm-c-ref{background:#e7effa;}
   #benchmark-view td.bm-c-tgt{background:#f4f6f9;}
-  #benchmark-view td.bm-v-critico .edit-input, #benchmark-view td.bm-v-critico .edit-select{color:#8f2a26;}
-  #benchmark-view td.bm-v-da-migliorare .edit-input, #benchmark-view td.bm-v-da-migliorare .edit-select{color:#7a5300;}
-  #benchmark-view td.bm-v-in-linea .edit-input, #benchmark-view td.bm-v-in-linea .edit-select{color:#276b3f;}
-  #benchmark-view td.bm-v-da-misurare .edit-input, #benchmark-view td.bm-v-da-misurare .edit-select{color:#4b5565;}
   #benchmark-view td.bm-c-meas .edit-input, #benchmark-view td.bm-c-meas .edit-select{background:transparent; border-color:transparent; font-weight:700;}
   #benchmark-view td.bm-c-ref .edit-input, #benchmark-view td.bm-c-tgt .edit-input{background:transparent; border-color:transparent;}
   .bm-insight{margin-top:18px; padding:14px 18px; background:#fff; border:1px solid var(--gray-border); border-left:5px solid var(--navy); border-radius:8px;}
@@ -342,11 +348,14 @@
   <div id="benchmark-view" class="view">
   <section>
     <h2>📈 Benchmark &amp; Criticità KPI</h2>
-    <p class="note">Posizionamento dei KPI Boggi 2026 rispetto a letteratura accademica, benchmark di settore (WERC, APQC, MRC) e dati dei fornitori di OMS. Il colore di "Boggi 2026" indica il grado di criticità; "Benchmark" (azzurro) e gli obiettivi sono affiancati per il confronto. I dati sono gli stessi della sezione KPI e si modificano da lì o direttamente qui. I target sono proposte da validare con il team e con i fornitori. Fonte: report "Benchmark accademici e di settore per i KPI dell'OMS" (9/11/2026) e presentazione OMS Performance Review.</p>
+    <p class="note">Posizionamento dei KPI Boggi (valori QLIK, media set–ott–nov 2026; Inventory Sync Time calcolato una tantum) rispetto a letteratura accademica, benchmark di settore (WERC, APQC, MRC) e dati dei fornitori di OMS. Il colore di "Boggi 2026" indica il grado di criticità valutato (da bassa a molto alta); "Benchmark" (azzurro) e gli obiettivi sono affiancati per il confronto. I dati sono gli stessi della sezione KPI e si modificano da lì o direttamente qui. I target sono proposte da validare con il team e con i fornitori. Fonti: report "Benchmark accademici e di settore per i KPI dell'OMS" (9/11/2026), presentazione OMS Performance Review e aggiornamento KPI di Eugenio Frescura (dicembre 2026).</p>
     <div class="bm-legend no-print">
-      <span class="bm-dot bm-critico"></span> Critico &nbsp;
-      <span class="bm-dot bm-da-migliorare"></span> Da migliorare / approfondire &nbsp;
-      <span class="bm-dot bm-in-linea"></span> In linea &nbsp;
+      <span class="bm-dot bm-molto-alta"></span> Molto alta &nbsp;
+      <span class="bm-dot bm-alta"></span> Alta &nbsp;
+      <span class="bm-dot bm-media-alta"></span> Media-alta &nbsp;
+      <span class="bm-dot bm-media"></span> Media &nbsp;
+      <span class="bm-dot bm-media-bassa"></span> Media-bassa &nbsp;
+      <span class="bm-dot bm-bassa"></span> Bassa &nbsp;
       <span class="bm-dot bm-da-misurare"></span> Da misurare
     </div>
     <div class="table-scroll"><table>
@@ -356,10 +365,10 @@
     <div class="bm-insight">
       <h3>Lettura d'insieme</h3>
       <ul>
-        <li><b>Il collo di bottiglia è il tempo, non il dato.</b> Il routing è lento (223 min in media, fino a ~21 h al p95) e copre circa il 70% del lead time verso il nodo.</li>
-        <li><b>Catena causale:</b> durante l'attesa lo stock del negozio continua a essere venduto al banco → il negozio non trova il capo o non ha tempo e rifiuta l'ordine (27,1%) → riassegnazione: aumentano split (15,5%), lead time e variabilità → se nessun nodo ha più stock l'ordine viene annullato (overselling 3,25%) e la promessa al cliente salta (OTIF).</li>
-        <li><b>Metriche guida del progetto:</b> Store Rejection Rate e Routing Time p95, con revisione mensile del cruscotto di tutti i KPI.</li>
-        <li><b>Da verificare:</b> scomposizione del Routing Time per fase (controlli pagamento/frode, coda batch, ricalcolo dopo rifiuto) e causali di rifiuto dei negozi (stock mancante o capacità); riconciliazione del disallineamento 2,04% con il rifiuto 27,1%.</li>
+        <li><b>Il collo di bottiglia è il tempo, non il dato.</b> Il routing è lento (188 min in media, p95 ~17 h) e copre circa il 70% del lead time verso il nodo (261 min). Il KPI più lontano dal benchmark è l'Inventory Sync Time: 378 min di media contro un target di 5 min.</li>
+        <li><b>Catena causale:</b> durante l'attesa lo stock del negozio continua a essere venduto al banco → il negozio non trova il capo o non ha tempo e rifiuta l'ordine (16,5%) → riassegnazione: aumentano split (13,8%), lead time e variabilità → se nessun nodo ha più stock l'ordine viene annullato (overselling 1,9%) e la promessa al cliente salta (OTIF, ancora da misurare).</li>
+        <li><b>Metriche guida del progetto:</b> Store Rejection Rate e Routing Time p95, con revisione mensile del cruscotto di tutti i KPI. Da seguire anche l'Inventory Sync Time, il più distante dal target.</li>
+        <li><b>Da verificare:</b> scomposizione del Routing Time per fase (controlli pagamento/frode, coda batch, ricalcolo dopo rifiuto) e causali di rifiuto dei negozi (stock mancante o capacità); riconciliazione del disallineamento 2,04% con il rifiuto dei negozi (16,5%); conferma sul 02/12 (possibile problema nel passaggio dati XY→BDW) che ha reso anomalo un evento del campione dell'Inventory Sync Time.</li>
         <li><b>Cautela sulle fonti:</b> i dati dei fornitori sono materiale commerciale non verificato; APQC/Esker ha un campione prevalentemente B2B nordamericano; WERC pubblica solo i valori best-in-class.</li>
       </ul>
     </div>
@@ -890,16 +899,17 @@ const KPI_COLUMNS = [
   {field:"deadline", label:"Deadline", type:"text", width:"8%"}
 ];
 const BENCH_VALUTAZIONE_LABELS = {
-  "critico": "Critico", "da-migliorare": "Da migliorare", "in-linea": "In linea", "da-misurare": "Da misurare"
+  "molto-alta": "Molto alta", "alta": "Alta", "media-alta": "Media-alta", "media": "Media",
+  "media-bassa": "Media-bassa", "bassa": "Bassa", "da-misurare": "Da misurare"
 };
 const BENCHMARK_COLUMNS = [
   {field:"kpi", label:"KPI", type:"text", width:"10%"},
   {field:"baseline", label:"Boggi 2026", type:"textarea", width:"10%"},
   {field:"benchmarkVal", label:"Benchmark", type:"textarea", width:"11%"},
-  {field:"valutazione", label:"Valutazione", type:"select", options: BENCH_VALUTAZIONE_LABELS, width:"10%", logChanges:true},
+  {field:"valutazione", label:"Criticità", type:"select", options: BENCH_VALUTAZIONE_LABELS, width:"10%", logChanges:true},
   {field:"target", label:"Obiettivo 12 mesi", type:"textarea", width:"11%"},
   {field:"target36", label:"Obiettivo 24–36 mesi", type:"textarea", width:"11%"},
-  {field:"criticita", label:"Criticità / lettura", type:"textarea", width:"20%"},
+  {field:"criticita", label:"Lettura e note", type:"textarea", width:"20%"},
   {field:"benchmark", label:"Fonti e dettaglio riferimenti", type:"textarea", width:"17%"}
 ];
 function loadKpiData(){
